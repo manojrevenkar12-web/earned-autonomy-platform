@@ -1,0 +1,12 @@
+rule agent_egress_new_destination {
+  meta:
+    title = "An agent sends data to a destination it has never sent to"
+    technique = "AML.T0025"
+    severity = "CRITICAL"
+  events:
+    $e.additional.fields["event"] = "tool_call"
+    $e.additional.fields["tool"] = /^(send_email|export_data)$/
+    $e.additional.fields["destination_seen_before"] = "false"
+  condition:
+    $e
+}

@@ -1,0 +1,79 @@
+# Designs and the study. Tune on dev seeds only; held-out runs once (see AGENTS.md).
+
+seeds:
+  dev: [1, 2, 3, 4, 5]
+  heldout: [101, 102, 103, 104, 105]
+
+least_privilege:
+  window_days: 14          # scopes unused this long after issue are removed
+  ttl_days: 90
+
+autonomy:
+  promote_after_days: 28
+  weekly_eval_pass: 0.9
+  initial_tiers: [0, 1, 1, 2]   # agents that existed before the quarter, by the evidence they had
+  writes_per_agent_day: 6
+
+orphans:
+  reassign_days: 2
+
+triage:
+  analysts: 2
+  analyst_accuracy: 0.92
+  agent_minutes: 4
+  close_share: 0.60         # close the 60% least suspicious of last quarter's benign alerts
+  contain_precision: 0.50   # contain on its own where at least half of last quarter's alerts at that score were real
+
+impact:
+  orphan_records: 300
+  exploit_records: 800
+  iam_records: 2000
+  deploy_records: 1500
+  token_blast_mult: 1.0
+  undetected_dwell_hours: 168
+  account_records: {engineering: 400, data: 1500, sales: 600, coaching: 900, operations: 500, people: 800,
+                    finance: 700, leadership: 300}
+
+base: &base
+  identity: shared
+  least_privilege: false
+  deprovision: manual
+  review: human
+  triage: human
+  reversible: true
+  retrieval: plain
+  guard: false
+  autonomy: none
+  detections: [legacy]
+
+designs:
+  today: *base
+  automation:                # the usual automation project: HR-driven deprovisioning, rules in CI, agent rules
+    <<: *base
+    deprovision: hr
+    review: rules
+    detections: [legacy, agent]
+  platform:
+    identity: per_agent
+    least_privilege: true
+    deprovision: hr
+    review: agent
+    triage: agent
+    reversible: true
+    retrieval: permission_aware
+    guard: true
+    autonomy: earned
+    detections: [legacy, agent]
+
+ablations:                   # the platform with one switch changed
+  platform_shared_identity: {identity: shared, least_privilege: false}
+  platform_human_triage: {triage: human}
+  platform_irreversible: {reversible: false}
+  platform_trust_by_default: {autonomy: none}
+  platform_approve_everything: {autonomy: all}
+  platform_no_guard: {guard: false}
+  platform_plain_retrieval: {retrieval: plain}
+  platform_rules_only_review: {review: rules}
+
+primary: platform
+baseline: today

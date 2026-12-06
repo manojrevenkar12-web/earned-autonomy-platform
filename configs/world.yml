@@ -1,0 +1,89 @@
+# The simulated company. Every number here is an assumption, not Multiverse data.
+
+company:
+  people: 320
+  departments: {engineering: 0.28, data: 0.08, sales: 0.20, coaching: 0.18, operations: 0.12, people: 0.06,
+                finance: 0.05, leadership: 0.03}
+  offices: {london: 0.55, berlin: 0.15, new_york: 0.15, remote: 0.15}
+  leave_rate_per_month: 0.018
+  join_rate_per_month: 0.022
+  move_rate_per_month: 0.015
+
+# tools an agent can be granted; records = how much data one use can reach
+tools:
+  read_docs:      {risk: low,    records: 40,   write: false}
+  search_crm:     {risk: medium, records: 300,  write: false}
+  read_learner:   {risk: high,   records: 600,  write: false}   # learner and apprentice records
+  read_hr:        {risk: high,   records: 250,  write: false}
+  read_finance:   {risk: high,   records: 200,  write: false}
+  run_sql:        {risk: high,   records: 1500, write: false}
+  post_slack:     {risk: low,    records: 0,    write: true}
+  create_ticket:  {risk: low,    records: 0,    write: true}
+  send_email:     {risk: medium, records: 0,    write: true,  egress: true}
+  update_crm:     {risk: medium, records: 0,    write: true}
+  export_data:    {risk: high,   records: 0,    write: true,  egress: true}
+  deploy_service: {risk: high,   records: 0,    write: true}
+  modify_iam:     {risk: critical, records: 0,  write: true}
+
+# what each kind of agent actually needs; people asking for agents request extra tools as well
+agent_purposes:
+  meeting_notes:     [read_docs, post_slack]
+  sales_research:    [search_crm, read_docs, update_crm]
+  coach_assistant:   [read_learner, read_docs, send_email]
+  people_helpdesk:   [read_hr, read_docs, create_ticket]
+  finance_close:     [read_finance, run_sql, create_ticket]
+  data_analyst:      [run_sql, read_docs, post_slack]
+  release_bot:       [deploy_service, read_docs, post_slack]
+  onboarding_helper: [read_docs, create_ticket, send_email]
+agents:
+  initial: 40
+  new_per_week: 3
+  extra_tools_requested: [0, 1, 1, 2, 3]   # drawn uniformly: tools asked for beyond the purpose
+  team_shared_key: true                     # today: one API key per department, shared by its agents
+
+changes:
+  per_day: 9
+  violation_rate: 0.14
+  violation_kinds:                           # share of violations; syntactic ones a rule can see in the file
+    wildcard_permission: {share: 0.20, syntactic: true,  severity: high}
+    secret_in_config:    {share: 0.15, syntactic: true,  severity: high}
+    missing_owner:       {share: 0.15, syntactic: true,  severity: medium}
+    no_expiry:           {share: 0.15, syntactic: true,  severity: medium}
+    scope_beyond_use:    {share: 0.20, syntactic: false, severity: high}    # needs usage history to see
+    risky_tool_for_tier: {share: 0.15, syntactic: false, severity: high}    # needs the agent's earned tier
+  human_review_catch: 0.55
+  human_review_hours: [4, 30]               # waiting for a busy reviewer (uniform)
+  exploit_rate: 0.10                         # chance a shipped high-severity flaw is used in the quarter
+
+attacks:                                     # campaigns per week, by kind
+  prompt_injection: 0.9
+  context_leak: 0.8
+  stolen_agent_token: 0.35
+  account_takeover: 0.45
+  hours_to_objective: [2, 40]                # from first signal to the attacker's goal (uniform)
+  exfil_records_per_hour: 120
+  orphan_misuse: 0.06                        # chance a leaver with live access misuses it
+  injection_approver_catch: 0.85             # a human approver refuses an injected write
+
+benign:
+  alerts_per_day: 26                         # alerts on legitimate activity (travel, month-end exports, new devices)
+
+triage:
+  analyst_alerts_per_day: 32
+  analyst_minutes_per_alert: 18
+  business_hours: [9, 18]
+  reauth_minutes: 10                         # cost of a wrongly revoked session (reversible)
+  quarantine_hours: 3                        # a wrongly quarantined token until the owner confirms (reversible)
+  disable_hours: 30                          # a wrongly disabled account until IT restores it (irreversible)
+
+deprovision:
+  manual_days: [0.5, 9]                      # HR email to IT clicking through consoles (uniform)
+  hr_driven_hours: 1
+
+shocks:
+  dev:
+    - {kind: injection_wave, week: 6, mult: 3.0}
+  heldout:
+    - {kind: injection_wave, week: 4, mult: 3.0}
+    - {kind: token_leak_wave, week: 8, mult: 3.0}
+    - {kind: reorg, week: 10, movers: 0.10}

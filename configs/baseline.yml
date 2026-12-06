@@ -1,0 +1,30 @@
+# Baseline standards every agent manifest and IAM change must meet. Each rule names a check in
+# src/eap/policy/rules.py; `context` rules also need the agent's identity record (usage and tier).
+rules:
+  - id: no_wildcards
+    check: wildcard
+    severity: high
+    message: Permissions and tools must be named; "*" is never allowed.
+  - id: no_secrets_in_config
+    check: secret_literal
+    severity: high
+    message: Credentials come from the secret manager by reference, never as literals.
+  - id: named_owner
+    check: owner_present
+    severity: medium
+    message: Every agent and every policy has a named human owner.
+  - id: access_expires
+    check: expiry_present
+    severity: medium
+    message: Access expires within 90 days and is renewed on evidence.
+    max_days: 90
+  - id: scopes_match_use
+    check: scopes_used
+    severity: high
+    context: true
+    message: A new scope needs the agent to have used its existing ones; unused scopes are not widened.
+  - id: tools_match_tier
+    check: tier_allows
+    severity: high
+    context: true
+    message: Critical tools are never added by a change, only by a reviewed exception; high-risk tools need tier 1.

@@ -1,0 +1,36 @@
+# Detections for agents: each agent has its own identity, so its normal behaviour has a baseline.
+- id: agent_token_new_asn
+  title: An agent's token is used from a network it has never used
+  technique: AML.T0012
+  tag: agent
+  severity: high
+  covers: [stolen_agent_token]
+  p_detect: 0.70
+  needs_identity: true
+  when: {event: tool_call, principal_type: {eq: agent}, asn_seen_before: {eq: false}}
+- id: agent_tool_outside_profile
+  title: An agent calls a tool outside the set it normally uses
+  technique: AML.T0053
+  tag: agent
+  severity: high
+  covers: [stolen_agent_token, prompt_injection]
+  p_detect: 0.55
+  needs_identity: true
+  when: {event: tool_call, principal_type: {eq: agent}, tool_in_profile: {eq: false}}
+- id: agent_egress_new_destination
+  title: An agent sends data to a destination it has never sent to
+  technique: AML.T0025
+  tag: agent
+  severity: critical
+  covers: [prompt_injection, stolen_agent_token]
+  p_detect: 0.50
+  needs_identity: true
+  when: {event: tool_call, tool: {in: [send_email, export_data]}, destination_seen_before: {eq: false}}
+- id: session_after_password_reset
+  title: An old session is still used after the password was reset
+  technique: T1550
+  tag: agent
+  severity: high
+  covers: [account_takeover]
+  p_detect: 0.35
+  when: {event: session_use, issued_before_reset: {eq: true}}

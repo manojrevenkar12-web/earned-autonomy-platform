@@ -1,0 +1,11 @@
+rule bulk_export {
+  meta:
+    title = "A user exports far more rows than usual"
+    technique = "T1567"
+    severity = "MEDIUM"
+  events:
+    $e.additional.fields["event"] = "export"
+    $e.additional.fields["rows_zscore"] > 4
+  condition:
+    $e
+}

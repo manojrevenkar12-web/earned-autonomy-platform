@@ -1,0 +1,12 @@
+rule mfa_fatigue {
+  meta:
+    title = "Many MFA pushes denied, then one accepted"
+    technique = "T1621"
+    severity = "HIGH"
+  events:
+    $e.additional.fields["event"] = "mfa"
+    $e.additional.fields["denied_last_hour"] > 5
+    $e.additional.fields["outcome"] = "approved"
+  condition:
+    $e
+}

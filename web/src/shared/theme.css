@@ -1,0 +1,37 @@
+/* earned-autonomy console tokens. Light only. Platform = deep green, today = brick, usual automation = blue
+   (validated with the dataviz palette checker); ablations are neutral and labelled. */
+:root {
+  --paper: #edf1ef;
+  --card: #fbfcfb;
+  --ink: #14211d;
+  --ink-soft: #43514c;
+  --ink-faint: #6a7671;
+  --rule: #d5ddd9;
+  --focus: #4b5fa8;
+
+  --platform: #0f7a5c;
+  --today: #b5482f;
+  --automation: #4b5fa8;
+  --other: #8b9591;
+  --pass: #1f6b43;
+  --fail: #a42a1f;
+
+  --display: "Sora Variable", "Sora", system-ui, sans-serif;
+  --body: "Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif;
+
+  --step--1: 0.875rem; --step-0: 1.0625rem; --step-1: 1.3rem; --step-2: 1.7rem; --step-3: 2.3rem;
+  --step-4: clamp(2.4rem, 5vw, 4.2rem);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --radius: 6px; --radius-chip: 999px; --measure: 64ch;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); }
+body { margin: 0; font-family: var(--body); font-size: var(--step-0); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; letter-spacing: -0.025em; font-weight: 600; }
+p { margin: 0; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

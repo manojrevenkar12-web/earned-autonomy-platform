@@ -1,0 +1,26 @@
+# Detections the company runs today, on people's accounts. `covers` maps a rule to the attack kinds it can see;
+# `p_detect` is the chance it fires on one attacker action. `when` is the event condition, tested on fixtures.
+- id: impossible_travel
+  title: Sign-in from two countries faster than a flight
+  technique: T1078
+  tag: legacy
+  severity: medium
+  covers: [account_takeover]
+  p_detect: 0.45
+  when: {event: signin, geo_velocity_kmh: {gt: 900}}
+- id: mfa_fatigue
+  title: Many MFA pushes denied, then one accepted
+  technique: T1621
+  tag: legacy
+  severity: high
+  covers: [account_takeover]
+  p_detect: 0.40
+  when: {event: mfa, denied_last_hour: {gt: 5}, outcome: {eq: approved}}
+- id: bulk_export
+  title: A user exports far more rows than usual
+  technique: T1567
+  tag: legacy
+  severity: medium
+  covers: [account_takeover, stolen_agent_token]
+  p_detect: 0.25
+  when: {event: export, rows_zscore: {gt: 4}}

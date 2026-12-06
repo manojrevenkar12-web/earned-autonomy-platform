@@ -1,0 +1,12 @@
+rule agent_token_new_asn {
+  meta:
+    title = "An agent's token is used from a network it has never used"
+    technique = "AML.T0012"
+    severity = "HIGH"
+  events:
+    $e.additional.fields["event"] = "tool_call"
+    $e.additional.fields["principal_type"] = "agent"
+    $e.additional.fields["asn_seen_before"] = "false"
+  condition:
+    $e
+}

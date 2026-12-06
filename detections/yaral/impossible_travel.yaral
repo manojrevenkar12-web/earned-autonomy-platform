@@ -1,0 +1,11 @@
+rule impossible_travel {
+  meta:
+    title = "Sign-in from two countries faster than a flight"
+    technique = "T1078"
+    severity = "MEDIUM"
+  events:
+    $e.additional.fields["event"] = "signin"
+    $e.additional.fields["geo_velocity_kmh"] > 900
+  condition:
+    $e
+}

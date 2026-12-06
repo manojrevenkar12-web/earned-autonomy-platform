@@ -1,0 +1,12 @@
+rule agent_tool_outside_profile {
+  meta:
+    title = "An agent calls a tool outside the set it normally uses"
+    technique = "AML.T0053"
+    severity = "HIGH"
+  events:
+    $e.additional.fields["event"] = "tool_call"
+    $e.additional.fields["principal_type"] = "agent"
+    $e.additional.fields["tool_in_profile"] = "false"
+  condition:
+    $e
+}
