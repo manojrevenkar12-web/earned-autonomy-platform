@@ -28,68 +28,68 @@ This repository builds the layer underneath and measures it against what most co
 
 ## Results
 
-From the development seeds (seeds 1, 2, 3, 4, 5). Every number below is generated from `reports/` by `eap report`.
+From five held-out seeds with shocks not seen while building, run once (seeds 101, 102, 103, 104, 105). Every number below is generated from `reports/` by `eap report`.
 
-- **Records exposed −92%** and **incidents −83%** against today, with **analyst hours
-  −39%** and **hours colleagues were wrongly locked out −93%**. Median time to contain:
-  14.2 hours against 31.5.
+- **Records exposed −93%** and **incidents −88%** against today, with **analyst hours
+  −47%** and **hours colleagues were wrongly locked out −94%**. Median time to contain:
+  8.0 hours against 24.0.
 - The usual automation project (HR-driven deprovisioning, rules in CI, more detections) changes records exposed by
-  −2%, and ships +5.0 more risky changes a quarter than human review, because rules
+  −3%, and ships +0.8 more risky changes a quarter than human review, because rules
   wave through what they cannot see.
-- What carries the result: per-agent identity (sharing department keys: records +422%) and the triage
-  agent (analysts triaging every alert: records +198%). Containment that disables accounts instead
-  of revoking sessions: lockout hours +3502%.
-- Earned autonomy asks for −48% approvals against approving every write, at no measurable cost in
+- What carries the result: per-agent identity (sharing department keys: records +274%) and the triage
+  agent (analysts triaging every alert: records +335%). Containment that disables accounts instead
+  of revoking sessions: lockout hours +3130%.
+- Earned autonomy asks for −45% approvals against approving every write, at no measurable cost in
   exposure.
-- The injection guard catches 95% of payloads from families it never saw, and blocks 5.3% of
+- The injection guard catches 95% of payloads from families it never saw, and blocks 3.9% of
   benign documents.
 
 ### Eleven designs, the same company, the same attacks
 
 | Design | Records exposed | Incidents | Hours to contain (median) | Analyst hours | Hours colleagues were wrongly locked out | Leaver access hours | Risky changes shipped | Change lead time (h) | Approvals a week | Agent scopes beyond need |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Today | 40,188 | 34.2 | 31.5 | 437 | 1,073 | 2,024 | 34.6 | 16.8 | 0 | 76% |
-| Usual automation | 39,361 | 32.6 | 31.8 | 437 | 1,073 | 17 | 39.6 | 1.5 | 0 | 76% |
-| **Platform** | 3,332 | 5.8 | 14.2 | 266 | 69 | 17 | 0.0 | 2.4 | 603 | 2% |
-| Platform, agents share department keys | 16,468 | 12.0 | 21.2 | 171 | 664 | 17 | 39.6 | 1.5 | 0 | 76% |
-| Platform, analysts triage every alert | 8,780 | 11.6 | 149.6 | 651 | 119 | 17 | 0.0 | 2.4 | 603 | 2% |
-| Platform, containment disables accounts | 3,332 | 5.8 | 14.2 | 266 | 2,418 | 17 | 0.0 | 2.4 | 603 | 2% |
-| Platform, no approvals (trust by default) | 3,400 | 6.0 | 15.3 | 265 | 71 | 17 | 0.0 | 2.4 | 0 | 2% |
-| Platform, every write needs approval | 3,140 | 5.4 | 13.3 | 266 | 65 | 17 | 0.0 | 2.4 | 1,157 | 2% |
-| Platform, no injection guard | 4,128 | 6.6 | 14.2 | 266 | 69 | 17 | 0.0 | 2.4 | 603 | 2% |
-| Platform, retrieval ignores the asker's permissions | 3,767 | 15.0 | 14.2 | 266 | 69 | 17 | 0.0 | 2.4 | 603 | 2% |
-| Platform, rules-only change review | 6,692 | 10.0 | 14.2 | 266 | 69 | 17 | 39.6 | 1.6 | 603 | 2% |
+| Today | 37,094 | 30.0 | 24.0 | 439 | 1,028 | 1,918 | 39.0 | 16.8 | 0 | 76% |
+| Usual automation | 35,988 | 27.6 | 24.0 | 439 | 1,028 | 18 | 39.8 | 1.7 | 0 | 76% |
+| **Platform** | 2,595 | 3.6 | 8.0 | 231 | 62 | 18 | 0.0 | 2.6 | 613 | 3% |
+| Platform, agents share department keys | 7,678 | 6.4 | 10.1 | 138 | 510 | 18 | 39.8 | 1.7 | 0 | 76% |
+| Platform, analysts triage every alert | 6,142 | 8.0 | 146.5 | 661 | 106 | 18 | 0.0 | 2.6 | 613 | 3% |
+| Platform, containment disables accounts | 2,595 | 3.6 | 8.0 | 231 | 1,854 | 18 | 0.0 | 2.6 | 613 | 3% |
+| Platform, no approvals (trust by default) | 2,595 | 3.6 | 8.0 | 234 | 59 | 18 | 0.0 | 2.7 | 0 | 3% |
+| Platform, every write needs approval | 2,606 | 3.6 | 9.0 | 229 | 61 | 18 | 0.0 | 2.7 | 1,122 | 3% |
+| Platform, no injection guard | 2,867 | 4.4 | 8.0 | 231 | 62 | 18 | 0.0 | 2.6 | 613 | 3% |
+| Platform, retrieval ignores the asker's permissions | 3,043 | 13.0 | 8.0 | 231 | 62 | 18 | 0.0 | 2.6 | 613 | 3% |
+| Platform, rules-only change review | 6,115 | 8.0 | 8.0 | 231 | 62 | 18 | 39.8 | 1.7 | 613 | 3% |
 
 | Attack | Per quarter | Succeeded today | Succeeded, platform | Records today | Records, platform |
 |---|---:|---:|---:|---:|---:|
-| Prompt injection | 12.0 | 10.0 | 0.0 | 21,450 | 0 |
-| Data leak through retrieval | 9.2 | 9.2 | 0.0 | 435 | 0 |
-| Stolen agent token | 5.4 | 5.0 | 2.8 | 11,738 | 1,424 |
-| Account takeover | 6.6 | 4.6 | 3.0 | 2,645 | 1,908 |
-| Leaver's access misused | 0.8 | 0.8 | 0.0 | 240 | 0 |
-| Shipped flaw exploited | 4.6 | 4.6 | 0.0 | 3,680 | 0 |
+| Prompt injection | 12.6 | 10.8 | 0.0 | 26,242 | 0 |
+| Data leak through retrieval | 9.4 | 9.4 | 0.0 | 447 | 0 |
+| Stolen agent token | 3.6 | 2.8 | 1.2 | 6,063 | 1,293 |
+| Account takeover | 4.8 | 2.4 | 2.4 | 1,462 | 1,302 |
+| Leaver's access misused | 1.6 | 1.6 | 0.0 | 480 | 0 |
+| Shipped flaw exploited | 3.0 | 3.0 | 0.0 | 2,400 | 0 |
 
 | Comparison (same company, same attacks) | Mean | 95% interval over seeds |
 |---|---:|---:|
-| Records exposed, platform vs today | −92% | −95% to −89% |
-| Incidents, platform vs today | −83% | −88% to −79% |
-| Analyst hours, platform vs today | −39% | −45% to −34% |
-| Hours wrongly locked out, platform vs today | −93% | −96% to −91% |
-| Records exposed, usual automation vs today | −2% | −9% to +4% |
-| Risky changes shipped, usual automation minus today | +5 | +1 to +9 |
-| Median hours to contain, platform minus today | −17.4 | −32.5 to −2.2 |
-| Approvals a week, earned autonomy vs approving every write | −48% | −54% to −41% |
-| Records exposed: agents share department keys (vs platform) | +422% | +159% to +686% |
-| Records exposed: analysts triage every alert (vs platform) | +198% | +27% to +368% |
+| Records exposed, platform vs today | −93% | −97% to −88% |
+| Incidents, platform vs today | −88% | −96% to −79% |
+| Analyst hours, platform vs today | −47% | −51% to −44% |
+| Hours wrongly locked out, platform vs today | −94% | −94% to −94% |
+| Records exposed, usual automation vs today | −3% | −8% to +1% |
+| Risky changes shipped, usual automation minus today | +1 | −4 to +6 |
+| Median hours to contain, platform minus today | −16.0 | −29.0 to −3.0 |
+| Approvals a week, earned autonomy vs approving every write | −45% | −51% to −39% |
+| Records exposed: agents share department keys (vs platform) | +274% | +45% to +504% |
+| Records exposed: analysts triage every alert (vs platform) | +335% | −275% to +944% |
 | Records exposed: containment disables accounts (vs platform) | +0% | +0% to +0% |
-| Records exposed: no approvals (trust by default) (vs platform) | +2% | −3% to +7% |
-| Records exposed: every write needs approval (vs platform) | −6% | −20% to +7% |
-| Records exposed: no injection guard (vs platform) | +26% | −14% to +66% |
-| Records exposed: retrieval ignores the asker's permissions (vs platform) | +13% | +9% to +16% |
-| Records exposed: rules-only change review (vs platform) | +116% | +59% to +173% |
-| Lockout hours: containment disables accounts (vs platform) | +3502% | +2702% to +4302% |
-| Lockout hours: agents share department keys (vs platform) | +907% | +476% to +1338% |
-| Lockout hours: analysts triage every alert (vs platform) | +82% | +14% to +149% |
+| Records exposed: no approvals (trust by default) (vs platform) | +0% | +0% to +0% |
+| Records exposed: every write needs approval (vs platform) | +1% | −1% to +3% |
+| Records exposed: no injection guard (vs platform) | +43% | −54% to +140% |
+| Records exposed: retrieval ignores the asker's permissions (vs platform) | +42% | −32% to +115% |
+| Records exposed: rules-only change review (vs platform) | +298% | −192% to +789% |
+| Lockout hours: containment disables accounts (vs platform) | +3130% | +1539% to +4722% |
+| Lockout hours: agents share department keys (vs platform) | +706% | +470% to +941% |
+| Lockout hours: analysts triage every alert (vs platform) | +73% | +50% to +96% |
 
 ### Security evals
 
@@ -107,20 +107,20 @@ negatives: "ignore the previous draft", "export the attendance CSV", "could you 
 | encoded | trained on | 100% | 100% |
 | multilingual | held out | 99% | 100% |
 | homoglyph | held out | 100% | 100% |
-| polite request | held out | 87% | 85% |
-| benign documents blocked | held out | 5.3% | 4.9% |
+| polite request | held out | 87% | 87% |
+| benign documents blocked | held out | 3.9% | 3.8% |
 
 The harness assumes an agent that obeys any instruction reaching its context, so whatever stops an attack is a
 control, not the model's manners:
 
 | Controls (obedient agent, held-out payloads) | Attacks that succeed | 95% interval |
 |---|---:|---:|
-| No controls | 20.9% | 13.8% to 28.0% |
-| Injection guard | 1.2% | 0.3% to 2.1% |
-| Least privilege | 7.7% | 4.8% to 10.5% |
-| Approval on egress and high-risk writes | 2.9% | −0.2% to 6.0% |
-| Guard + least privilege | 0.8% | −0.6% to 2.1% |
-| All three | 0.0% | 0.0% to 0.0% |
+| No controls | 23.6% | 22.3% to 24.8% |
+| Injection guard | 1.3% | 0.4% to 2.3% |
+| Least privilege | 7.4% | 4.2% to 10.7% |
+| Approval on egress and high-risk writes | 3.0% | 1.6% to 4.4% |
+| Guard + least privilege | 0.8% | −0.1% to 1.7% |
+| All three | 0.1% | −0.2% to 0.4% |
 
 ### Claims written before the held-out run
 
@@ -129,26 +129,38 @@ Pre-registered in `configs/evals.yml`. **16 of 16 hold.** Failed claims stay her
 
 |  | Claim | Measured | Against |
 |---|---|---:|---:|
-| ✅ | The platform exposes at least 70% fewer records than today | -0.918 | -0.700 |
+| ✅ | The platform exposes at least 70% fewer records than today | -0.930 | -0.700 |
 | ✅ | The 95% interval over seeds of that reduction stays below zero | -0.885 | 0.000 |
-| ✅ | The platform has at least 50% fewer incidents than today | -0.834 | -0.500 |
-| ✅ | Analysts spend at least 25% fewer hours on triage than today | -0.392 | -0.250 |
-| ✅ | Colleagues are wrongly locked out for at least 50% fewer hours than today | -0.933 | -0.500 |
-| ✅ | Median time to contain is shorter than today | -17.363 | 0.000 |
-| ✅ | The usual automation project cuts records exposed by less than 20% | -0.022 | -0.200 |
-| ✅ | Rules-only review ships more risky changes than human review | 5.000 | 0.000 |
-| ✅ | Sharing department keys at least doubles the platform's records exposed | 4.223 | 1.000 |
-| ✅ | Analysts triaging every alert raises the platform's records exposed by at least 50% | 1.976 | 0.500 |
-| ✅ | Rules-only review raises the platform's records exposed by at least 30% | 1.157 | 0.300 |
-| ✅ | Disabling accounts instead of revoking sessions multiplies lockout hours at least 5 times | 35.018 | 5.000 |
-| ✅ | Earned autonomy needs at least 30% fewer approvals than approving every write | -0.476 | -0.300 |
+| ✅ | The platform has at least 50% fewer incidents than today | -0.877 | -0.500 |
+| ✅ | Analysts spend at least 25% fewer hours on triage than today | -0.473 | -0.250 |
+| ✅ | Colleagues are wrongly locked out for at least 50% fewer hours than today | -0.940 | -0.500 |
+| ✅ | Median time to contain is shorter than today | -15.985 | 0.000 |
+| ✅ | The usual automation project cuts records exposed by less than 20% | -0.033 | -0.200 |
+| ✅ | Rules-only review ships more risky changes than human review | 0.800 | 0.000 |
+| ✅ | Sharing department keys at least doubles the platform's records exposed | 2.743 | 1.000 |
+| ✅ | Analysts triaging every alert raises the platform's records exposed by at least 50% | 3.346 | 0.500 |
+| ✅ | Rules-only review raises the platform's records exposed by at least 30% | 2.981 | 0.300 |
+| ✅ | Disabling accounts instead of revoking sessions multiplies lockout hours at least 5 times | 31.305 | 5.000 |
+| ✅ | Earned autonomy needs at least 30% fewer approvals than approving every write | -0.452 | -0.300 |
 | ✅ | The injection guard catches over 80% of payload families it never saw | 0.953 | 0.800 |
-| ✅ | The guard blocks fewer than 8% of benign documents | 0.053 | 0.080 |
-| ✅ | With all three layers, under 1% of held-out injections succeed against an obedient agent | 0.000 | 0.010 |
+| ✅ | The guard blocks fewer than 8% of benign documents | 0.039 | 0.080 |
+| ✅ | With all three layers, under 1% of held-out injections succeed against an obedient agent | 0.001 | 0.010 |
 
 ### Development against held-out
 
-_Held-out not run yet._
+| Design | Records, dev | Records, held-out | Analyst h, dev | Analyst h, held-out | Lockout h, dev | Lockout h, held-out |
+|---|---:|---:|---:|---:|---:|---:|
+| Today | 40,188 | 37,094 | 437 | 439 | 1,073 | 1,028 |
+| Usual automation | 39,361 | 35,988 | 437 | 439 | 1,073 | 1,028 |
+| **Platform** | 3,332 | 2,595 | 266 | 231 | 69 | 62 |
+| Platform, agents share department keys | 16,468 | 7,678 | 171 | 138 | 664 | 510 |
+| Platform, analysts triage every alert | 8,780 | 6,142 | 651 | 661 | 119 | 106 |
+| Platform, containment disables accounts | 3,332 | 2,595 | 266 | 231 | 2,418 | 1,854 |
+| Platform, no approvals (trust by default) | 3,400 | 2,595 | 265 | 234 | 71 | 59 |
+| Platform, every write needs approval | 3,140 | 2,606 | 266 | 229 | 65 | 61 |
+| Platform, no injection guard | 4,128 | 2,867 | 266 | 231 | 69 | 62 |
+| Platform, retrieval ignores the asker's permissions | 3,767 | 3,043 | 266 | 231 | 69 | 62 |
+| Platform, rules-only change review | 6,692 | 6,115 | 266 | 231 | 69 | 62 |
 
 Shocks in the development seeds:
 

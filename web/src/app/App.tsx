@@ -75,7 +75,7 @@ function Console({ r }: { r: Report }) {
 
       <section id="evals" className={styles.section}>
         <h2>Prompt injection, held-out payloads</h2>
-        <p className={styles.lead}>The guard is trained on six payload families and tested on three it has never seen. No single layer is enough; together they stop every held-out attack.</p>
+        <p className={styles.lead}>The guard is trained on six payload families and tested on three it has never seen. No single layer is enough; with all three, {pct(s.redteam.attack_success.all_three.mean, 1)} of held-out injections succeed.</p>
         <Evals s={s} />
       </section>
 
